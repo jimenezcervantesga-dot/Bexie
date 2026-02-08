@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #120018, #000);
+    font-family: Arial, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.titulo {
+    font-family: "Marck Script", cursive;
+    text-align: center;
+    font-size: 3rem;
+    margin: 30px 10px;
+    color: #ff66ff;
+    text-shadow: 0 0 10px #ff00ff, 0 0 25px #ff00ff;
+}
+
+.contenedor {
+    display: flex;
+    justify-content: center;
+}
+
+.envoltura-sobre {
+    position: relative;
+    width: 360px;
+}
+
+/* SOBRE */
+.sobre {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(135deg, #ff00ff, #00ffff);
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff00ff;
+    overflow: hidden;
+}
+
+/* SOLAPA (MISMO COLOR, MÁS OSCURO) */
+.solapa {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #cc00cc, #009999);
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+.envoltura-sobre.abierto .solapa {
+    transform: rotateX(180deg);
+}
+
+/* CORAZÓN */
+.corazon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background: #ff00ff;
+    transform: translate(-50%, -50%) rotate(45deg);
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff00ff;
+    z-index: 10;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #ff00ff;
+    border-radius: 50%;
+}
+
+.corazon::before { top: -15px; }
+.corazon::after { left: -15px; }
+
+/* CARTA */
+.carta {
+    width: 100%;
+    background: #000;
+    border: 2px solid #00ffff;
+    border-radius: 15px;
+    margin-top: -40px;
+    padding-top: 60px;
+    box-shadow: 0 0 25px #00ffff;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: all 0.8s ease;
+}
+
+.carta.abierta {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* VINILO */
+.vinilo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.disco {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #111 30%, #000 40%, #444 60%, #000 100%);
+    border-radius: 50%;
+    animation: girar 3s linear infinite;
+    box-shadow: 0 0 20px #ff00ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.disco .centro {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff66ff;
+}
+
+/* CONTROLES */
+.controles {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.controles button {
+    background: transparent;
+    border: 2px solid #ff00ff;
+    color: #ff00ff;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+.controles button:hover {
+    background: #ff00ff;
+    color: #000;
+}
+
+/* CONTENIDO */
+.contenido {
+    padding: 15px;
+    text-align: justify;
+}
+
+.contenido h2 {
+    text-align: center;
+    color: #00ffff;
+    margin-bottom: 10px;
+}
+
+.foto {
+    width: 100%;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #00ffff;
+}
+
+.final {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 15px;
+    color: #ff66ff;
+}
+
+/* LLUVIA MIXTA */
+.lluvia span {
+    position: fixed;
+    top: -10%;
+    font-family: "Marck Script", cursive;
+    color: rgba(255, 0, 255, 0.25);
+    animation: caer linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes caer {
+    to { transform: translateY(110vh); }
+}
+
+.reproductor {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.vinilo {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #111 40%, #000 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+.vinilo img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.girando {
+    animation: girar 3s linear infinite;
+}
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.controles button {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #0ff;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+#titulo-cancion {
+    margin: 15px 0;
+    color: #f0f;
+}
